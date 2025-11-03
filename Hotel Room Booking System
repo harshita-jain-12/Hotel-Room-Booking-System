@@ -1,0 +1,64 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Class definition
+class Hotel {
+    int roomNumber;
+    string name;
+    int days;
+    float totalAmount;
+
+public:
+    void bookRoom();
+    void displayBooking();
+};
+
+// Function to book a room
+void Hotel::bookRoom() {
+    cout << "\nEnter Room Number: ";
+    cin >> roomNumber;
+    cout << "Enter Customer Name: ";
+    cin.ignore();
+    getline(cin, name);
+    cout << "Enter Number of Days to Stay: ";
+    cin >> days;
+
+    totalAmount = days * 1000; 
+    cout << "\nRoom booked successfully!\n";
+}
+
+// Function to display booking details
+void Hotel::displayBooking() {
+    cout << "\n--- Booking Details ---\n";
+    cout << "Room Number: " << roomNumber << endl;
+    cout << "Customer Name: " << name << endl;
+    cout << "Days Stayed: " << days << endl;
+    cout << "Total Amount: Rs. " << totalAmount << endl;
+}
+
+// Main function
+int main() {
+    Hotel h;
+    int choice;
+
+    while (true) {
+        cout << "\n--- HOTEL ROOM BOOKING SYSTEM ---";
+        cout << "\n1. Book Room\n2. View Booking\n3. Exit\nEnter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1:
+                h.bookRoom();
+                break;
+            case 2:
+                h.displayBooking();
+                break;
+            case 3:
+                cout << "Thank you for visiting!\n";
+                return 0;
+            default:
+                cout << "Invalid choice!\n";
+        }
+    }
+}
